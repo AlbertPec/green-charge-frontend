@@ -1,0 +1,280 @@
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #f6f8f7;
+    color: #2c3e50;
+}
+
+.dashboard {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-green {
+    background: #f1faf4;
+}
+
+.card-gray {
+    background: #f7f7f7;
+}
+
+.energy-mix-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Desktop layout */
+@media (min-width: 900px) {
+    .energy-mix-grid {
+        flex-direction: row;
+    }
+
+    .energy-mix-grid>* {
+        flex: 1;
+    }
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+input[type="number"] {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+}
+
+button {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    background: #2ecc71;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #27ae60;
+}
+
+/* EnergyMixPieChart */
+
+.energy-pie-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.energy-pie-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.energy-pie-green-percentage {
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.energy-pie-chart {
+    width: 100%;
+    max-width: 260px;
+}
+
+.energy-pie-chart canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+
+@media (min-width: 900px) {
+    .energy-pie-card {
+        padding: 1.2rem 1.5rem;
+    }
+
+    .energy-pie-chart {
+        max-width: 300px;
+    }
+}
+
+/* ChargingWindowLength */
+
+.charging-form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.charging-form input[type="range"] {
+    flex: 1;
+    min-width: 160px;
+}
+
+.charging-form__value {
+    min-width: 2.5rem;
+    font-weight: 600;
+}
+
+.charging-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.charging-status {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.charging-error {
+    font-size: 0.9rem;
+    color: #c0392b;
+}
+
+.charging-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.charging-metric {
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.charging-metric__label {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.charging-metric__value {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.charging-metric__value--big {
+    font-size: 1.5rem;
+}
+
+.charging-metric__hint {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* Timeline */
+
+.tl {
+    margin-top: 1rem;
+    min-height: 180px;
+}
+
+.tl__plot {
+    position: relative;
+    height: 110px;
+}
+
+.tl__bar {
+    position: absolute;
+    bottom: 0;
+    border-radius: 2px 2px 0 0;
+}
+
+.tl__bar--dim {
+    opacity: 0.4;
+}
+
+.tl__frame {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 2px solid #2563eb;
+    background: rgba(37, 99, 235, 0.12);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.tl__day-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed #d1d5db;
+    pointer-events: none;
+}
+
+.tl__axis {
+    position: relative;
+    height: 2.4rem;
+    border-top: 1px solid #d1d5db;
+}
+
+.tl__tick {
+    position: absolute;
+    top: 0.25rem;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 0.7rem;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+.tl__tick-day {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.tl__legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.tl__swatch {
+    width: 14px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+.tl__legend-note {
+    margin-left: auto;
+}
+
+
+/* helpers */
+p {
+    margin: 0.4rem 0;
+    line-height: 1.4;
+}
