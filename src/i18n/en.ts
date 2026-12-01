@@ -51,18 +51,18 @@ export const en = {
     busyUntil: "Busy until {time}",
   },
   calendar: {
-    pickCharger: "Select a charger to see its busy time slots.",
-    error: "Could not load the schedule.",
+    error: "Could not load your reservations.",
+    scheduleError: "Could not load charger availability.",
     mine: "Your reservation",
     busy: "Busy",
   },
   reservationsSection: {
     title: "Charger reservations",
-    calendarTitle: "Weekly calendar",
-    calendarDescription: "Busy time slots for the selected charger (view only).",
+    calendarTitle: "Your reservation calendar",
+    calendarDescription: "Your reservations across all chargers.",
     chooseCharger: "1. Select a charger",
     setTime: "2. Choose a time",
-    myReservations: "3. My reservations",
+    myReservations: "My reservations",
   },
   reservationForm: {
     charger: "Charger",

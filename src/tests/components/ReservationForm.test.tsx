@@ -76,3 +76,77 @@ it("is disabled when no charger is selected", () => {
   expect(screen.getByText(/select a charger first/i)).toBeTruthy();
   expect(submitButton().disabled).toBe(true);
 });
+
+describe("planned coverage", () => {
+  it("shows an invalid-date status and disables submit when the date is cleared", () => {
+    render(<ReservationForm charger={charger} slots={[]} onSubmit={jest.fn()} />);
+    fireEvent.change(screen.getByLabelText("Date"), { target: { value: "" } });
+    expect(screen.getByText("Enter a valid date.")).toBeTruthy();
+    expect(submitButton().disabled).toBe(true);
+  });
+
+  it("shows checking availability and disables submit while schedule loading", () => {
+    render(<ReservationForm charger={charger} slots={null} scheduleLoading onSubmit={jest.fn()} />);
+    expect(screen.getByText("Checking availability...")).toBeTruthy();
+    expect(submitButton().disabled).toBe(true);
+  });
+
+  it("shows the not-covered status when the reservation range is outside the loaded calendar range", () => {
+    render(
+      <ReservationForm charger={charger} slots={[]} slotsRange={{
+        from: toApiDateTime(new Date(2026, 11, 2, 0)),
+        to: toApiDateTime(new Date(2026, 11, 2, 23, 30)),
+      }} onSubmit={jest.fn()} />,
+    );
+    expect(screen.getByText(/navigate to the relevant week/i)).toBeTruthy();
+  });
+
+  it("allows all duration options and submits the newly selected duration", async () => {
+    const onSubmit = jest.fn().mockResolvedValue(undefined);
+    render(<ReservationForm charger={charger} slots={[]} onSubmit={onSubmit} />);
+    for (const hours of [1, 2, 3, 4, 5, 6]) {
+      expect(screen.getByRole("button", { name: `${hours} h` })).toBeTruthy();
+    }
+    fireEvent.click(screen.getByRole("button", { name: "6 h" }));
+    fireEvent.click(submitButton());
+    await screen.findByText(/reserved:/i);
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ durationHours: 6 }));
+  });
+
+  it("disables past start-time options while retaining future options", () => {
+    render(<ReservationForm charger={charger} slots={[]} onSubmit={jest.fn()} />);
+    expect((screen.getByRole("option", { name: "10:00" }) as HTMLOptionElement).disabled).toBe(true);
+    expect((screen.getByRole("option", { name: "11:00" }) as HTMLOptionElement).disabled).toBe(false);
+  });
+
+  it("shows a submitting label and disables submit while an onSubmit promise is pending", () => {
+    const onSubmit = jest.fn(() => new Promise<void>(() => {}));
+    render(<ReservationForm charger={charger} slots={[]} onSubmit={onSubmit} />);
+    fireEvent.click(submitButton());
+    expect(screen.getByRole("button", { name: "Reserving..." })).toBeDisabled();
+  });
+
+  it("clears a previous submit error when reservation inputs change", async () => {
+    const onSubmit = jest.fn().mockRejectedValue(new Error("failed"));
+    render(<ReservationForm charger={charger} slots={[]} onSubmit={onSubmit} />);
+    fireEvent.click(submitButton());
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "3 h" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows server, network, and unknown error fallbacks", async () => {
+    const cases = [
+      [new ApiError(503, null, "unavailable"), /server is temporarily unavailable/i],
+      [new TypeError("fetch failed"), /could not connect/i],
+      [new Error("unexpected"), /something went wrong/i],
+    ] as const;
+    for (const [error, fallback] of cases) {
+      const onSubmit = jest.fn().mockRejectedValue(error);
+      const { unmount } = render(<ReservationForm charger={charger} slots={[]} onSubmit={onSubmit} />);
+      fireEvent.click(submitButton());
+      expect((await screen.findByRole("alert")).textContent).toMatch(fallback);
+      unmount();
+    }
+  });
+});

@@ -14,7 +14,7 @@ export interface ChargerScheduleSlot {
   mine: boolean;
 }
 
-export type ReservationStatus = "ACTIVE" | "CANCELLED";
+export type ReservationStatus = "ACTIVE" | "EXPIRED" | "CANCELLED";
 
 export interface Reservation {
   id: number;

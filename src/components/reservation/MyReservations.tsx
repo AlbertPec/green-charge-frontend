@@ -8,7 +8,7 @@ import {
   isCancellable,
   isInProgress,
   type ReservationTab,
-} from "@/utils/reservationGroups";
+} from "@/utils/reservation/reservationGroups";
 import { t } from "@/i18n";
 
 const TABS: ReservationTab[] = ["upcoming", "past", "cancelled"];

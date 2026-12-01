@@ -2,47 +2,58 @@ import { useMemo } from "react";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import type { DatesSetArg } from "@fullcalendar/core";
-import type { ChargerScheduleSlot, UtcLocalDateTime } from "@/types/charger";
+import type { Reservation, UtcLocalDateTime } from "@/types/charger";
 import { toApiDateTime } from "@/utils/dateTime";
-import { slotsToEvents } from "@/utils/chargerEvents";
+import { reservationsToEvents } from "@/utils/reservation/chargerEvents";
 import { t } from "@/i18n";
 
 interface Props {
-  /** Busy slots for the selected charger; null when no charger or data is available. */
-  slots: ChargerScheduleSlot[] | null;
+  reservations: Reservation[] | null;
   loading: boolean;
   error: string | null;
-  hasCharger: boolean;
+  scheduleError: string | null;
   /** Called on initialization and whenever the displayed week changes. */
   onRangeChange: (from: UtcLocalDateTime, to: UtcLocalDateTime) => void;
   onRetry?: () => void;
+  onScheduleRetry?: () => void;
 }
 
 const TIME_24H = { hour: "2-digit", minute: "2-digit", hour12: false } as const;
 
 export function ReservationCalendar({
-  slots,
+  reservations,
   loading,
   error,
-  hasCharger,
+  scheduleError,
   onRangeChange,
   onRetry,
+  onScheduleRetry,
 }: Props) {
-  const events = useMemo(() => (slots ? slotsToEvents(slots) : []), [slots]);
+  const events = useMemo(
+    () => reservationsToEvents(reservations ?? []),
+    [reservations],
+  );
 
   const handleDatesSet = (arg: DatesSetArg) =>
     onRangeChange(toApiDateTime(arg.start), toApiDateTime(arg.end));
 
   return (
     <div className="reservation-calendar" aria-busy={loading}>
-      {!hasCharger && (
-        <p className="reservation-calendar__hint">{t("calendar.pickCharger")}</p>
-      )}
       {error && (
         <div className="reservation-calendar__error" role="alert">
           {t("calendar.error")}
           {onRetry && (
             <button type="button" className="btn" onClick={onRetry}>
+              {t("common.retry")}
+            </button>
+          )}
+        </div>
+      )}
+      {scheduleError && (
+        <div className="reservation-calendar__error" role="alert">
+          {t("calendar.scheduleError")}
+          {onScheduleRetry && (
+            <button type="button" className="btn" onClick={onScheduleRetry}>
               {t("common.retry")}
             </button>
           )}

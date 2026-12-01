@@ -1,5 +1,5 @@
 import type { Charger, ChargerScheduleSlot } from "@/types/charger";
-import { getAvailability } from "@/utils/chargerStatus";
+import { getAvailability } from "@/utils/reservation/chargerStatus";
 import { formatTime } from "@/utils/dateFormat";
 import { t } from "@/i18n";
 

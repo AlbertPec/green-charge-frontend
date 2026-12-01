@@ -1,42 +1,94 @@
-# Codibly Task – Frontend
+# GreenCharge Frontend
 
-## Energy Analysis App
+GreenCharge is a web application for electric vehicle users. It displays the UK's upcoming electricity mix, recommends the cleanest charging window, and lets users view chargers and manage reservations.
 
-Web application presenting data on the UK's energy mix and suggesting the optimal charging window based on clean energy availability.
+- **Backend:** [green-charge-backend](https://github.com/AlbertPec/green-charge-backend)
 
-### Features
+## Features
 
-- Displays three pie charts representing the energy mix:
-  - Today
-  - Tomorrow
-  - Day after tomorrow
-- Each chart shows the percentage share of individual energy sources.
-- Displays the total share of clean energy for each day.
-- Allows the user to select a charging duration between 1 and 6 hours.
-- Calculates and presents:
-  - Recommended charging start and end date/time.
-  - Average clean energy percentage during the selected charging window.
+- Displays energy-mix pie charts for today, tomorrow, and the day after tomorrow.
+- Shows the percentage share of individual energy sources and the total clean-energy share.
+- Calculates an optimal charging window from 1 to 6 hours.
+- Lists chargers and occupied reservation slots.
+- Creates and cancels reservations.
 
-## Tech Stack
+## Screenshots
+
+### Energy mix
+
+![Energy mix dashboard](assets/energy_mix.png)
+
+### Charging window
+
+![Recommended charging window](assets/charging_window.png)
+
+### Reservation calendar
+
+![Reservation calendar](assets/reservation_calendar.png)
+
+### Reservation form
+
+![Reservation form](assets/reservation_form.png)
+
+### Reservation list
+
+![Reservation list](assets/reservation_list.png)
+
+## Tech stack
 
 - React 19
 - TypeScript
 - Vite
+- Chart.js
+- FullCalendar
+- Jest
 
-## Requirements
+## Getting started
 
-- Node.js (recommended: LTS version)
+### Prerequisites
+
+- Node.js LTS
 - npm
+- The GreenCharge backend API
 
-## Environment Variables
+API database, environment, and server setup is documented in the [backend repository README](https://github.com/AlbertPec/green-charge-backend#readme).
 
-The application requires the following environment variable:
+### 1. Install dependencies
 
+From the frontend repository root:
+
+```powershell
+npm install
 ```
-VITE_ENERGY_ANALYSIS_API_BASE_URL
+
+### 2. Configure the API URL
+
+Create `.env.local` in the project root:
+
+```dotenv
+VITE_ENERGY_ANALYSIS_API_BASE_URL=http://localhost:8080
 ```
 
-This variable should contain the base URL of the backend API.
-For local development, create a `.env.local` file in the project root and set this variable.
+`VITE_ENERGY_ANALYSIS_API_BASE_URL` must be the base URL of the running backend API.
 
-Backend repository: ```https://github.com/AlbertPec/Codibly_task```
+### 3. Start the frontend
+
+```powershell
+npm run dev
+```
+
+Vite serves the application at the URL shown in the terminal, normally `http://localhost:5173`.
+
+## Build and test
+
+Create a production build:
+
+```powershell
+npm run build
+```
+
+Run the test suite:
+
+```powershell
+npm test
+```

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChargingTimeline } from '@/components/charging/ChargingTimeline';
 import { useChargingRecommendation } from '@/hooks/useChargingRecommendation';
 import { useCleanEnergyForecast } from '@/hooks/useCleanEnergyForecast';
-import { averageShare } from '@/utils/chargingTimeline';
+import { averageShare } from '@/utils/energy/chargingTimeline';
 import { formatDateTime } from '@/utils/dateFormat';
 import { t } from '@/i18n';
 
@@ -87,7 +87,7 @@ export function ChargingWindowLength() {
             {diff !== null && (
               <div className="charging-metric__hint">
                 {t('charging.averageComparison', {
-                  difference: `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} pp`,
+                  difference: `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}`,
                 })}
               </div>
             )}

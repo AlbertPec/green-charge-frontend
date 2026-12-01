@@ -27,7 +27,11 @@ export function buildTimeline(intervals: CleanEnergyInterval[]): TimelineModel |
     .sort((a, b) => a.fromMs - b.fromMs);
 
   if (slots.length === 0) return null;
-  return { startMs: slots[0].fromMs, endMs: slots[slots.length - 1].toMs, slots };
+  return {
+    startMs: slots[0].fromMs,
+    endMs: Math.max(...slots.map((slot) => slot.toMs)),
+    slots,
+  };
 }
 
 export function averageShare(intervals: CleanEnergyInterval[]): number | null {

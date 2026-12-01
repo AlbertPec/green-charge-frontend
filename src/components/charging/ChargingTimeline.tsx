@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { CleanEnergyInterval } from '@/types/energy';
 import {
   axisTicks, buildTimeline, shareColor, toPercent,
-} from '@/utils/chargingTimeline';
+} from '@/utils/energy/chargingTimeline';
 import { formatDay, formatTime, parseApiDate } from '@/utils/dateFormat';
 import { t } from '@/i18n';
 

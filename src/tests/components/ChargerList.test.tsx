@@ -52,3 +52,27 @@ it("handles loading, error, and empty-list states", () => {
   rerender(<ChargerList {...base} chargers={[]} />);
   expect(screen.getByText(/no chargers available/i)).toBeTruthy();
 });
+
+describe("planned coverage", () => {
+  it("calls onRetry when the charger-list retry button is clicked", () => {
+    const onRetry = jest.fn();
+    render(<ChargerList {...base} chargers={null} error="HTTP error 500" onRetry={onRetry} />);
+    fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows free-now status for a selected charger with no current slot", () => {
+    render(<ChargerList {...base} chargers={chargers} selectedId={1} selectedSlots={[]} now={new Date(2026, 11, 1, 12)} />);
+    expect(screen.getAllByText("Available now")).toHaveLength(1);
+  });
+
+  it("shows busy-until status for a selected charger", () => {
+    const now = new Date(2026, 11, 1, 12);
+    const slots = [
+      { startTime: toApiDateTime(new Date(2026, 11, 1, 11)), endTime: toApiDateTime(new Date(2026, 11, 1, 13)), mine: false },
+      { startTime: toApiDateTime(new Date(2026, 11, 1, 13)), endTime: toApiDateTime(new Date(2026, 11, 1, 14)), mine: false },
+    ];
+    render(<ChargerList {...base} chargers={chargers} selectedId={1} selectedSlots={slots} now={now} />);
+    expect(screen.getByText(/busy until 14:00/i)).toBeTruthy();
+  });
+});

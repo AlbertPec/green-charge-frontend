@@ -8,7 +8,7 @@ import { useChargers } from '@/hooks/useChargers';
 import { useReservationActions } from '@/hooks/useReservationActions';
 import { useReservations } from '@/hooks/useReservations';
 import type { CreateReservationRequest, UtcLocalDateTime } from '@/types/charger';
-import { rangeIncludes } from '@/utils/chargerEvents';
+import { rangeIncludes } from '@/utils/reservation/chargerEvents';
 import { t } from '@/i18n';
 
 interface Range {
@@ -75,12 +75,13 @@ export default function ReservationsSection() {
         <h3>{t('reservationsSection.calendarTitle')}</h3>
         <h4>{t('reservationsSection.calendarDescription')}</h4>
         <ReservationCalendar
-          slots={schedule.data}
-          loading={schedule.loading}
-          error={schedule.error}
-          hasCharger={selectedCharger !== null}
+          reservations={reservations.data}
+          loading={reservations.loading}
+          error={reservations.error}
+          scheduleError={schedule.error}
           onRangeChange={handleRangeChange}
-          onRetry={schedule.refetch}
+          onRetry={reservations.refetch}
+          onScheduleRetry={schedule.refetch}
         />
       </div>
 

@@ -1,4 +1,4 @@
-import { getAvailability } from "@/utils/chargerStatus";
+import { getAvailability } from "@/utils/reservation/chargerStatus";
 import { toApiDateTime } from "@/utils/dateTime";
 
 const slot = (sh: number, eh: number) => ({

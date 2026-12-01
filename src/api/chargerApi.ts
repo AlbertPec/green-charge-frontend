@@ -23,7 +23,7 @@ function getUserHeaders(): Record<string, string> {
 }
 
 export function getChargers(signal?: AbortSignal): Promise<Charger[]> {
-  return httpGet<Charger[]>("/api/chargers", undefined, signal);
+  return httpGet<Charger[]>("/chargers", undefined, signal);
 }
 
 export function getChargerSchedule(
@@ -33,7 +33,7 @@ export function getChargerSchedule(
   signal?: AbortSignal
 ): Promise<ChargerScheduleSlot[]> {
   return httpGet<ChargerScheduleSlot[]>(
-    `/api/chargers/${chargerId}/schedule`,
+    `/chargers/${chargerId}/schedule`,
     { from, to },
     signal,
     getUserHeaders()
@@ -42,7 +42,7 @@ export function getChargerSchedule(
 
 export function getReservations(signal?: AbortSignal): Promise<Reservation[]> {
   return httpGet<Reservation[]>(
-    "/api/reservations",
+    "/reservations",
     undefined,
     signal,
     getUserHeaders()
@@ -53,7 +53,7 @@ export function createReservation(
   request: CreateReservationRequest
 ): Promise<Reservation> {
   return httpPost<Reservation>(
-    "/api/reservations",
+    "/reservations",
     request,
     getUserHeaders()
   );
@@ -61,7 +61,7 @@ export function createReservation(
 
 export function cancelReservation(reservationId: number): Promise<void> {
   return httpDelete(
-    `/api/reservations/${reservationId}`,
+    `/reservations/${reservationId}`,
     getUserHeaders()
   );
 }

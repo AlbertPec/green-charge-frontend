@@ -17,7 +17,9 @@ export function useReservations() {
     setError(null);
 
     getReservations(controller.signal)
-      .then(setData)
+      .then((reservations) => {
+        if (!controller.signal.aborted) setData(reservations);
+      })
       .catch((err: unknown) => {
         if (!controller.signal.aborted) {
           setError(getErrorMessage(err));

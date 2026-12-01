@@ -1,18 +1,17 @@
 import { ApiError, toApiError } from "./apiError";
+import { API_BASE_URL } from "./apiConfig";
 import { t } from "@/i18n";
-
-const BASE_URL = import.meta.env.VITE_ENERGY_ANALYSIS_API_BASE_URL;
 
 async function request(
   endpoint: string,
   init?: RequestInit,
   params?: Record<string, string | number>
 ): Promise<Response> {
-  if (!BASE_URL) {
+  if (!API_BASE_URL) {
     throw new ApiError(500, "API_BASE_URL_MISSING", t("errors.API_BASE_URL_MISSING"));
   }
 
-  const url = new URL(BASE_URL + endpoint);
+  const url = new URL(API_BASE_URL + endpoint);
 
   if (params) {
     Object.entries(params).forEach(([key, value]) =>
