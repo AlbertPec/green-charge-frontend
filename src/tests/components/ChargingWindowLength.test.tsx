@@ -61,6 +61,7 @@ describe("planned coverage", () => {
     mockForecastState = { data: [], loading: true, error: null }
     render(<ChargingWindowLength />)
     expect(screen.getByRole("status")).toHaveTextContent("Loading...")
+    expect(screen.getByRole("status")).toHaveClass("loading-status")
   })
 
   test("shows a slow-loading message after four seconds", () => {
@@ -68,7 +69,7 @@ describe("planned coverage", () => {
     mockRecommendationState = { ...mockRecommendationState, loading: true }
     render(<ChargingWindowLength />)
     act(() => { jest.advanceTimersByTime(4000) })
-    expect(screen.getByRole("status")).toHaveTextContent(/server is waking up/i)
+    expect(screen.getByRole("status")).toHaveTextContent(/server is waking up.*3 minutes/i)
     jest.useRealTimers()
   })
 

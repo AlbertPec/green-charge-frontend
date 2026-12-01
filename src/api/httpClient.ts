@@ -2,6 +2,8 @@ import { ApiError, toApiError } from "./apiError";
 import { API_BASE_URL } from "./apiConfig";
 import { t } from "@/i18n";
 
+export const API_RESPONSE_TIMEOUT_MS = 3 * 60 * 1000;
+
 async function request(
   endpoint: string,
   init?: RequestInit,
@@ -19,13 +21,26 @@ async function request(
     );
   }
 
-  const response = await fetch(url.toString(), init);
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timeoutId = setTimeout(() => {
+      reject(new DOMException("API response timed out", "TimeoutError"));
+    }, API_RESPONSE_TIMEOUT_MS);
+  });
 
-  if (!response.ok) {
-    throw await toApiError(response);
+  try {
+    const response = await Promise.race([fetch(url.toString(), init), timeout]);
+
+    if (!response.ok) {
+      throw await toApiError(response);
+    }
+
+    return response;
+  } finally {
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+    }
   }
-
-  return response;
 }
 
 export async function httpGet<T>(

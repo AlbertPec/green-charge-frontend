@@ -5,7 +5,7 @@ jest.mock("@/api/apiConfig", () => ({
 import { ApiError, toApiError } from "@/api/apiError";
 import { cancelReservation, createReservation, getChargerSchedule, getChargers, getReservations } from "@/api/chargerApi";
 import { getAverageEnergySources, getChargingRecommendation, getForecast } from "@/api/energyAnalysisApi";
-import { httpDelete, httpGet, httpPost } from "@/api/httpClient";
+import { API_RESPONSE_TIMEOUT_MS, httpDelete, httpGet, httpPost } from "@/api/httpClient";
 
 const fetchMock = jest.fn();
 const originalFetch = global.fetch;
@@ -29,6 +29,20 @@ afterAll(() => {
 });
 
 describe("httpClient", () => {
+  test("allows API responses up to three minutes", async () => {
+    jest.useFakeTimers();
+    fetchMock.mockReturnValueOnce(new Promise<Response>(() => undefined));
+
+    const request = httpGet("/chargers");
+    jest.advanceTimersByTime(API_RESPONSE_TIMEOUT_MS);
+
+    await expect(request).rejects.toMatchObject({
+      name: "TimeoutError",
+      message: "API response timed out",
+    });
+    jest.useRealTimers();
+  });
+
   test("adds the configured base URL, query parameters, headers, and abort signal", async () => {
     const data = [{ id: 1 }];
     const signal = new AbortController().signal;

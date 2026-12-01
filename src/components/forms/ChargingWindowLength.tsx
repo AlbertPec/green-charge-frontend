@@ -56,7 +56,7 @@ export function ChargingWindowLength() {
       </form>
 
       {waiting && (
-        <p className="charging-status" role="status">
+        <p className="loading-status" role="status">
           {slow
             ? t('charging.slowLoading')
             : t('common.loading')}

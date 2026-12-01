@@ -31,7 +31,7 @@ export const en = {
   charging: {
     timeLabel: "Charging time",
     findBestWindow: "Find best window",
-    slowLoading: "The server is waking up. This can take up to a minute...",
+    slowLoading: "The server is waking up. It may take up to 3 minutes...",
     start: "Start",
     end: "End",
     cleanEnergyInWindow: "Clean energy in window",

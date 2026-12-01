@@ -45,7 +45,9 @@ describe("planned Dashboard coverage", () => {
   test("shows the dashboard forecast loading state", () => {
     mockAverageState = { data: null, loading: true, error: null };
     render(<Dashboard />);
-    expect(screen.getByText("Loading energy mix data...")).toBeTruthy();
+    const loadingStatus = screen.getByRole("status");
+    expect(loadingStatus).toHaveTextContent("Loading energy mix data...");
+    expect(loadingStatus).toHaveClass("loading-status");
   });
 
   test("shows the dashboard forecast error state", () => {

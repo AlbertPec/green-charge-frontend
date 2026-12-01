@@ -19,7 +19,11 @@ export default function Dashboard() {
       <div className="card card-gray">
         <h3>{t('dashboard.forecastTitle')}</h3>
         <h4>{t('dashboard.forecastDescription')}</h4>
-        {loading && <p>{t('dashboard.forecastLoading')}</p>}
+        {loading && (
+          <p className="loading-status" role="status">
+            {t('dashboard.forecastLoading')}
+          </p>
+        )}
         {error && <p style={{ color: 'red' }}>{t('dashboard.error', { message: error })}</p>}
         {!loading && !error && (
           <div className="energy-mix-grid">
