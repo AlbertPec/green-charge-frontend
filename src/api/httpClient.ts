@@ -1,10 +1,12 @@
+import { toApiError } from "./apiError";
+
 const BASE_URL = import.meta.env.VITE_ENERGY_ANALYSIS_API_BASE_URL;
 
-export async function httpGet<T>(
+async function request(
   endpoint: string,
-  params?: Record<string, string | number>,
-  signal?: AbortSignal
-): Promise<T> {
+  init?: RequestInit,
+  params?: Record<string, string | number>
+): Promise<Response> {
   if (!BASE_URL) {
     throw new Error(
       "VITE_ENERGY_ANALYSIS_API_BASE_URL is not configured."
@@ -19,11 +21,44 @@ export async function httpGet<T>(
     );
   }
 
-  const response = await fetch(url.toString());
+  const response = await fetch(url.toString(), init);
 
   if (!response.ok) {
-    throw new Error(`HTTP error ${response.status}`);
+    throw await toApiError(response);
   }
 
+  return response;
+}
+
+export async function httpGet<T>(
+  endpoint: string,
+  params?: Record<string, string | number>,
+  signal?: AbortSignal,
+  headers?: Record<string, string>
+): Promise<T> {
+  const response = await request(endpoint, { signal, headers }, params);
   return response.json() as Promise<T>;
+}
+
+export async function httpPost<T>(
+  endpoint: string,
+  body: unknown,
+  headers?: Record<string, string>,
+  signal?: AbortSignal
+): Promise<T> {
+  const response = await request(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify(body),
+    signal,
+  });
+  return response.json() as Promise<T>;
+}
+
+export async function httpDelete(
+  endpoint: string,
+  headers?: Record<string, string>,
+  signal?: AbortSignal
+): Promise<void> {
+  await request(endpoint, { method: "DELETE", headers, signal });
 }
