@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getForecast } from '@/api/energyAnalysisApi';
 import type { CleanEnergyInterval } from '@/types/energy';
+import { getErrorMessage } from '@/utils/errorMessages';
 
 export function useCleanEnergyForecast() {
   const [data, setData] = useState<CleanEnergyInterval[] | null>(null);
@@ -12,9 +13,9 @@ export function useCleanEnergyForecast() {
 
     getForecast(controller.signal)
       .then((res) => setData(res.forecast ?? []))
-      .catch((e) => {
+      .catch((err: unknown) => {
         if (controller.signal.aborted) return;
-        setError(e instanceof Error ? e.message : 'Unknown error');
+        setError(getErrorMessage(err));
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);

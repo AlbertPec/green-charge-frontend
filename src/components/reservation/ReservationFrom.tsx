@@ -15,6 +15,7 @@ import {
 } from "@/utils/dateTime";
 import { formatDateTime, formatTime } from "@/utils/dateFormat";
 import { getErrorMessage } from "@/utils/errorMessages";
+import { t } from "@/i18n";
 
 const DURATIONS = [1, 2, 3, 4, 5, 6];
 const TIME_OPTIONS = Array.from({ length: 48 }, (_, i) => {
@@ -22,7 +23,7 @@ const TIME_OPTIONS = Array.from({ length: 48 }, (_, i) => {
   return `${h}:${i % 2 ? "30" : "00"}`;
 });
 
-/** Najbliższy pełny lub półgodzinny start w przyszłości. */
+/** Find the next future start time on the hour or half-hour. */
 function defaultStart(now: Date): { date: string; time: string } {
   const minutes = now.getHours() * 60 + now.getMinutes();
   const next = Math.ceil((minutes + 1) / 30) * 30;
@@ -35,11 +36,11 @@ function defaultStart(now: Date): { date: string; time: string } {
 
 interface Props {
   charger: Charger | null;
-  /** Zajęte sloty wybranej ładowarki; null, gdy jeszcze nie ma danych. */
+  /** Busy slots for the selected charger; null until the data is available. */
   slots: ChargerScheduleSlot[] | null;
   scheduleLoading?: boolean;
   slotsRange?: { from: UtcLocalDateTime; to: UtcLocalDateTime } | null;
-  /** Ma rzucić błąd przy niepowodzeniu: formularz sam pokaże komunikat. */
+  /** Must reject on failure so the form can display the error. */
   onSubmit: (request: CreateReservationRequest) => Promise<unknown>;
 }
 
@@ -79,14 +80,14 @@ export function ReservationForm({
   };
 
   const status = (() => {
-    if (!charger) return { tone: "hint", text: "Najpierw wybierz ładowarkę." };
-    if (invalidDate) return { tone: "error", text: "Podaj poprawną datę." };
-    if (inPast) return { tone: "error", text: "Termin nie może zaczynać się w przeszłości." };
-    if (scheduleLoading) return { tone: "hint", text: "Sprawdzam dostępność…" };
-    if (conflict) return { tone: "error", text: "Ten termin koliduje z inną rezerwacją tej ładowarki." };
+    if (!charger) return { tone: "hint", text: t("reservationForm.status.pickCharger") };
+    if (invalidDate) return { tone: "error", text: t("reservationForm.status.invalidDate") };
+    if (inPast) return { tone: "error", text: t("reservationForm.status.inPast") };
+    if (scheduleLoading) return { tone: "hint", text: t("reservationForm.status.checking") };
+    if (conflict) return { tone: "error", text: t("reservationForm.status.conflict") };
     if (!covered && slots !== null)
-        return { tone: "hint", text: "Dostępność tego terminu sprawdzimy przy rezerwacji. Przejdź kalendarzem do właściwego tygodnia, aby ją zobaczyć." };
-    return { tone: "ok", text: "Termin wolny" };
+        return { tone: "hint", text: t("reservationForm.status.notCovered") };
+    return { tone: "ok", text: t("reservationForm.status.free") };
   })();
 
   async function handleSubmit(e: FormEvent) {
@@ -101,7 +102,9 @@ export function ReservationForm({
         startTime: toApiDateTime(start),
         durationHours: duration,
       });
-      setSuccess(`Zarezerwowano: ${formatDateTime(start)}–${formatTime(end)}`);
+      setSuccess(t("reservationForm.success", {
+        range: `${formatDateTime(start)}–${formatTime(end)}`,
+      }));
     } catch (err) {
       setSubmitError(getErrorMessage(err));
     } finally {
@@ -114,15 +117,15 @@ export function ReservationForm({
   return (
     <form className="reservation-form" onSubmit={handleSubmit} noValidate>
       <div className="reservation-form__charger">
-        <span className="field-label">Ładowarka</span>
+        <span className="field-label">{t("reservationForm.charger")}</span>
         <div className={`field-static${charger ? " field-static--set" : ""}`}>
-          {charger ? `${charger.name} · ${charger.location}` : "Nie wybrano"}
+          {charger ? `${charger.name} · ${charger.location}` : t("reservationForm.noCharger")}
         </div>
       </div>
 
       <div className="reservation-form__row">
         <div>
-          <label className="field-label" htmlFor="rf-date">Data</label>
+          <label className="field-label" htmlFor="rf-date">{t("reservationForm.date")}</label>
           <input
             id="rf-date"
             className="field"
@@ -134,7 +137,7 @@ export function ReservationForm({
           />
         </div>
         <div>
-          <label className="field-label" htmlFor="rf-time">Start</label>
+          <label className="field-label" htmlFor="rf-time">{t("reservationForm.start")}</label>
           <select
             id="rf-time"
             className="field"
@@ -152,7 +155,7 @@ export function ReservationForm({
       </div>
 
       <div>
-        <span className="field-label" id="rf-duration-label">Czas trwania</span>
+        <span className="field-label" id="rf-duration-label">{t("reservationForm.duration")}</span>
         <div className="reservation-form__durations" role="group" aria-labelledby="rf-duration-label">
           {DURATIONS.map((h) => (
             <button
@@ -163,7 +166,7 @@ export function ReservationForm({
               disabled={!charger}
               onClick={() => edit(setDuration)(h)}
             >
-              {h} h
+              {h} {t("common.hours")}
             </button>
           ))}
         </div>
@@ -180,7 +183,7 @@ export function ReservationForm({
       {success && <div className="reservation-form__success" role="status">{success}</div>}
 
       <button type="submit" className="btn" disabled={!canSubmit}>
-        {submitting ? "Rezerwuję…" : "Zarezerwuj"}
+        {submitting ? t("reservationForm.submitting") : t("reservationForm.submit")}
       </button>
     </form>
   );

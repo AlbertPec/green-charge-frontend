@@ -4,8 +4,8 @@ import { parseApiDate } from "@/utils/dateFormat";
 export type Availability = { state: "free" } | { state: "busy"; until: Date };
 
 /**
- * Czy ładowarka jest zajęta w chwili `now`. Jeśli kolejne sloty stykają się
- * ze sobą, "until" to koniec całego ciągu, a nie pierwszego slotu.
+ * Whether the charger is busy at `now`. Adjacent slots are treated as one
+ * continuous interval, so "until" is the end of the full interval.
  */
 export function getAvailability(slots: ChargerScheduleSlot[], now: Date): Availability {
   const parsed = slots

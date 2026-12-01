@@ -9,6 +9,7 @@ import {
 } from 'chart.js';
 
 import type { DailyEnergyMix } from '@/types/energy';
+import { t } from '@/i18n';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -71,7 +72,7 @@ function GreenEnergyPercentage({ value }: { value: number }) {
       className="energy-pie-green-percentage"
       style={{ color: getGreenPercentageColor(value) }}
     >
-      Green energy: {value}%
+      {t('energyMix.greenEnergy', { value })}
     </div>
   );
 }
@@ -99,7 +100,7 @@ export function EnergyMixPieChart({ data, title, greenShareValue }: EnergyMixPie
     return (
       <div className="energy-pie-card">
         <h3 className="energy-pie-title">{title}</h3>
-        <p>No energy source data available</p>
+        <p>{t('energyMix.noData')}</p>
       </div>
     );
   }
@@ -115,7 +116,10 @@ export function EnergyMixPieChart({ data, title, greenShareValue }: EnergyMixPie
           data={chartData}
           options={CHART_OPTIONS}
           role="img"
-          aria-label={`${title}: energy mix, green energy ${greenShareValue.toFixed(1)}%`}
+          aria-label={t('energyMix.chartLabel', {
+            title,
+            percentage: greenShareValue.toFixed(1),
+          })}
         />
       </div>
     </div>

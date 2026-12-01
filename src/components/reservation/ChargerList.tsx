@@ -1,6 +1,7 @@
 import type { Charger, ChargerScheduleSlot } from "@/types/charger";
 import { getAvailability } from "@/utils/chargerStatus";
 import { formatTime } from "@/utils/dateFormat";
+import { t } from "@/i18n";
 
 interface Props {
   chargers: Charger[] | null;
@@ -9,8 +10,8 @@ interface Props {
   selectedId: number | null;
   onSelect: (charger: Charger) => void;
   /**
-   * Zajęte sloty WYBRANEJ ładowarki. Przekaż null, gdy dane nie obejmują
-   * dzisiejszego dnia (np. kalendarz pokazuje inny tydzień): status się wtedy ukryje.
+   * Busy slots for the selected charger. Pass null when the data does not cover
+   * today (for example, when the calendar shows another week) to hide the status.
    */
   selectedSlots?: ChargerScheduleSlot[] | null;
   onRetry?: () => void;
@@ -27,15 +28,15 @@ export function ChargerList({
   onRetry,
   now = new Date(),
 }: Props) {
-  if (loading && !chargers) return <p role="status">Ładowanie ładowarek…</p>;
+  if (loading && !chargers) return <p role="status">{t("chargerList.loading")}</p>;
 
   if (error) {
     return (
       <div className="charger-list__message" role="alert">
-        Nie udało się pobrać listy ładowarek.
+        {t("chargerList.error")}
         {onRetry && (
           <button type="button" className="btn" onClick={onRetry}>
-            Spróbuj ponownie
+            {t("common.retry")}
           </button>
         )}
       </div>
@@ -43,7 +44,7 @@ export function ChargerList({
   }
 
   if (!chargers || chargers.length === 0) {
-    return <p className="charger-list__message">Brak dostępnych ładowarek.</p>;
+    return <p className="charger-list__message">{t("chargerList.empty")}</p>;
   }
 
   return (
@@ -70,8 +71,8 @@ export function ChargerList({
                   className={`charger-card__status charger-card__status--${availability.state}`}
                 >
                   {availability.state === "free"
-                    ? "Wolna teraz"
-                    : `Zajęta do ${formatTime(availability.until)}`}
+                    ? t("chargerList.freeNow")
+                    : t("chargerList.busyUntil", { time: formatTime(availability.until) })}
                 </span>
               )}
             </button>

@@ -3,6 +3,7 @@ import { ChargingWindowLength } from '@/components/forms/ChargingWindowLength';
 import ReservationsSection from '@/components/reservation/ReservationsSection';
 import { useAverageEnergySources } from '@/hooks/useAverageEnergySources';
 import { DailyEnergyMix } from '@/types/energy';
+import { t } from '@/i18n';
 
 export default function Dashboard() {
   const { data, loading, error } = useAverageEnergySources();
@@ -12,14 +13,14 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <div className="card card-green">
-        <h2>Energy Mix Overview</h2>
+        <h2>{t('dashboard.title')}</h2>
       </div>
 
       <div className="card card-gray">
-        <h3>Energy mix forecast</h3>
-        <h4>Displays the UK's current and forecast energy generation mix.</h4>
-        {loading && <p>Loading energy mix data...</p>}
-        {error && <p style={{ color: 'red' }}>Error: {error}</p>}
+        <h3>{t('dashboard.forecastTitle')}</h3>
+        <h4>{t('dashboard.forecastDescription')}</h4>
+        {loading && <p>{t('dashboard.forecastLoading')}</p>}
+        {error && <p style={{ color: 'red' }}>{t('dashboard.error', { message: error })}</p>}
         {!loading && !error && (
           <div className="energy-mix-grid">
             {days.map((day: DailyEnergyMix, index: number) => (
@@ -35,8 +36,8 @@ export default function Dashboard() {
       </div>
 
       <div className="card card-green">
-        <h3>Charging recommendation</h3>
-        <h4>Calculating the optimal time window - in terms of clean energy share - for charging an electric car in the next two days.</h4>
+        <h3>{t('dashboard.recommendationTitle')}</h3>
+        <h4>{t('dashboard.recommendationDescription')}</h4>
         <ChargingWindowLength />
       </div>
 
@@ -46,6 +47,10 @@ export default function Dashboard() {
 }
 
 function getDayLabel(index: number, date: string): string {
-  const labels = ['Today', 'Tomorrow', 'Day after tomorrow'];
+  const labels = [
+    t('dashboard.days.today'),
+    t('dashboard.days.tomorrow'),
+    t('dashboard.days.dayAfterTomorrow'),
+  ];
   return labels[index] ?? date;
 }

@@ -7,6 +7,7 @@ import type {
   CreateReservationRequest,
   Reservation,
 } from "@/types/charger";
+import { getErrorMessage } from "@/utils/errorMessages";
 
 export function useReservationActions() {
   const [loading, setLoading] = useState(false);
@@ -19,7 +20,7 @@ export function useReservationActions() {
     try {
       return await createReservationRequest(request);
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Unknown error";
+      const message = getErrorMessage(err);
       setError(message);
       throw err;
     } finally {
@@ -34,7 +35,7 @@ export function useReservationActions() {
     try {
       await cancelReservationRequest(reservationId);
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Unknown error";
+      const message = getErrorMessage(err);
       setError(message);
       throw err;
     } finally {

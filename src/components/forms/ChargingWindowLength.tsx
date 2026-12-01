@@ -4,6 +4,7 @@ import { useChargingRecommendation } from '@/hooks/useChargingRecommendation';
 import { useCleanEnergyForecast } from '@/hooks/useCleanEnergyForecast';
 import { averageShare } from '@/utils/chargingTimeline';
 import { formatDateTime } from '@/utils/dateFormat';
+import { t } from '@/i18n';
 
 const MIN_HOURS = 1;
 const MAX_HOURS = 6;
@@ -40,7 +41,7 @@ export function ChargingWindowLength() {
   return (
     <div>
       <form onSubmit={handleSubmit} className="charging-form">
-        <label htmlFor="charging-hours">Charging time</label>
+        <label htmlFor="charging-hours">{t('charging.timeLabel')}</label>
         <input
           id="charging-hours"
           type="range"
@@ -50,15 +51,15 @@ export function ChargingWindowLength() {
           value={hours}
           onChange={(e) => setHours(Number(e.target.value))}
         />
-        <span className="charging-form__value">{hours} h</span>
-        <button type="submit" disabled={loading}>Find best window</button>
+        <span className="charging-form__value">{hours} {t('common.hours')}</span>
+        <button type="submit" disabled={loading}>{t('charging.findBestWindow')}</button>
       </form>
 
       {waiting && (
         <p className="charging-status" role="status">
           {slow
-            ? 'The server is waking up, this can take up to a minute…'
-            : 'Loading…'}
+            ? t('charging.slowLoading')
+            : t('common.loading')}
         </p>
       )}
       {error && <p className="charging-error" role="alert">{error}</p>}
@@ -67,25 +68,27 @@ export function ChargingWindowLength() {
       {result && (
         <div className="charging-metrics">
           <div className="charging-metric">
-            <div className="charging-metric__label">Start</div>
+            <div className="charging-metric__label">{t('charging.start')}</div>
             <div className="charging-metric__value">
               {formatDateTime(result.windowDateTimeStart)}
             </div>
           </div>
           <div className="charging-metric">
-            <div className="charging-metric__label">End</div>
+            <div className="charging-metric__label">{t('charging.end')}</div>
             <div className="charging-metric__value">
               {formatDateTime(result.windowDateTimeEnd)}
             </div>
           </div>
           <div className="charging-metric">
-            <div className="charging-metric__label">Clean energy in window</div>
+            <div className="charging-metric__label">{t('charging.cleanEnergyInWindow')}</div>
             <div className="charging-metric__value charging-metric__value--big">
               {result.avgCleanEnergyPercentage.toFixed(1)}%
             </div>
             {diff !== null && (
               <div className="charging-metric__hint">
-                {diff >= 0 ? '+' : ''}{diff.toFixed(1)} pp vs 48 h average
+                {t('charging.averageComparison', {
+                  difference: `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} pp`,
+                })}
               </div>
             )}
           </div>

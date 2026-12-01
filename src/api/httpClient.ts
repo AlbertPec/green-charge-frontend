@@ -1,4 +1,5 @@
-import { toApiError } from "./apiError";
+import { ApiError, toApiError } from "./apiError";
+import { t } from "@/i18n";
 
 const BASE_URL = import.meta.env.VITE_ENERGY_ANALYSIS_API_BASE_URL;
 
@@ -8,9 +9,7 @@ async function request(
   params?: Record<string, string | number>
 ): Promise<Response> {
   if (!BASE_URL) {
-    throw new Error(
-      "VITE_ENERGY_ANALYSIS_API_BASE_URL is not configured."
-    );
+    throw new ApiError(500, "API_BASE_URL_MISSING", t("errors.API_BASE_URL_MISSING"));
   }
 
   const url = new URL(BASE_URL + endpoint);

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getReservations } from "@/api/chargerApi";
 import type { Reservation } from "@/types/charger";
+import { getErrorMessage } from "@/utils/errorMessages";
 
 export function useReservations() {
   const [data, setData] = useState<Reservation[] | null>(null);
@@ -19,7 +20,7 @@ export function useReservations() {
       .then(setData)
       .catch((err: unknown) => {
         if (!controller.signal.aborted) {
-          setError(err instanceof Error ? err.message : "Unknown error");
+          setError(getErrorMessage(err));
         }
       })
       .finally(() => {

@@ -4,6 +4,7 @@ import {
   axisTicks, buildTimeline, shareColor, toPercent,
 } from '@/utils/chargingTimeline';
 import { formatDay, formatTime, parseApiDate } from '@/utils/dateFormat';
+import { t } from '@/i18n';
 
 interface ChargingTimelineProps {
   intervals: CleanEnergyInterval[];
@@ -34,8 +35,11 @@ export function ChargingTimeline({ intervals, windowStart, windowEnd }: Charging
   const frameWidth = win ? toPercent(win.to, startMs, endMs) - frameLeft : 0;
 
   const ariaLabel = win
-    ? `Clean energy share over the next 48 hours. Best window: ${formatTime(windowStart!)} to ${formatTime(windowEnd!)}.`
-    : 'Clean energy share over the next 48 hours.';
+    ? t('charging.timelineLabelWithWindow', {
+        start: formatTime(windowStart!),
+        end: formatTime(windowEnd!),
+      })
+    : t('charging.timelineLabel');
 
   return (
     <div className="tl">
@@ -92,12 +96,12 @@ export function ChargingTimeline({ intervals, windowStart, windowEnd }: Charging
       </div>
 
       <div className="tl__legend">
-        <span>Lower share</span>
+        <span>{t('charging.lowerShare')}</span>
         {[25, 40, 55, 70, 85].map((v) => (
           <span key={v} className="tl__swatch" style={{ background: shareColor(v) }} />
         ))}
-        <span>Higher share</span>
-        <span className="tl__legend-note">Each bar is a 30 min interval</span>
+        <span>{t('charging.higherShare')}</span>
+        <span className="tl__legend-note">{t('charging.intervalNote')}</span>
       </div>
     </div>
   );

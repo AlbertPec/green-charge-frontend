@@ -9,6 +9,7 @@ import { useReservationActions } from '@/hooks/useReservationActions';
 import { useReservations } from '@/hooks/useReservations';
 import type { CreateReservationRequest, UtcLocalDateTime } from '@/types/charger';
 import { rangeIncludes } from '@/utils/chargerEvents';
+import { t } from '@/i18n';
 
 interface Range {
   from: UtcLocalDateTime;
@@ -23,11 +24,11 @@ export default function ReservationsSection() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [range, setRange] = useState<Range | null>(null);
 
-  // Domyślnie pierwsza ładowarka, bez useEffect
+  // Select the first charger by default without an effect.
   const selectedCharger =
     chargers.data?.find((c) => c.id === selectedId) ?? chargers.data?.[0] ?? null;
 
-  // Dopóki kalendarz nie ogłosił zakresu, nie pobieramy harmonogramu
+  // Wait for the calendar to report a range before fetching the schedule.
   const schedule = useChargerSchedule(
     range ? (selectedCharger?.id ?? null) : null,
     range?.from ?? '',
@@ -42,7 +43,7 @@ export default function ReservationsSection() {
 
   const weekIncludesToday = range ? rangeIncludes(range.from, range.to, new Date()) : false;
 
-  // Po sukcesie i po błędzie (np. 409) dane są nieaktualne
+  // Refresh because the data is stale after either success or failure (for example, a 409).
   const refreshAll = () => {
     reservations.refetch();
     schedule.refetch();
@@ -67,12 +68,12 @@ export default function ReservationsSection() {
   return (
     <div className="reservations-page">
       <div className="card card-green">
-        <h2>Rezerwacja ładowarki</h2>
+        <h2>{t('reservationsSection.title')}</h2>
       </div>
 
       <div className="card card-gray">
-        <h3>Kalendarz tygodnia</h3>
-        <h4>Zajęte terminy wybranej ładowarki (tylko podgląd).</h4>
+        <h3>{t('reservationsSection.calendarTitle')}</h3>
+        <h4>{t('reservationsSection.calendarDescription')}</h4>
         <ReservationCalendar
           slots={schedule.data}
           loading={schedule.loading}
@@ -85,7 +86,7 @@ export default function ReservationsSection() {
 
       <div className="reservations-grid">
         <div className="card card-gray">
-          <h3>1. Wybierz ładowarkę</h3>
+          <h3>{t('reservationsSection.chooseCharger')}</h3>
           <ChargerList
             chargers={chargers.data}
             loading={chargers.loading}
@@ -97,7 +98,7 @@ export default function ReservationsSection() {
         </div>
 
         <div className="card card-gray">
-          <h3>2. Ustaw termin</h3>
+          <h3>{t('reservationsSection.setTime')}</h3>
           <ReservationForm
             charger={selectedCharger}
             slots={schedule.data}
@@ -109,7 +110,7 @@ export default function ReservationsSection() {
       </div>
 
       <div className="card card-gray">
-        <h3>3. Moje rezerwacje</h3>
+        <h3>{t('reservationsSection.myReservations')}</h3>
         <MyReservations
           reservations={reservations.data}
           loading={reservations.loading}

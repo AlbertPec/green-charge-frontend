@@ -16,7 +16,7 @@ describe('EnergyMixPieChart', () => {
       <EnergyMixPieChart
         title="Energy mix"
         greenShareValue={0}
-        data={{ avgFuelShare: [] }}
+        data={{ date: '2026-01-01', avgFuelShare: [], cleanEnergyPercentage: 0 }}
       />
     )
 
@@ -31,11 +31,13 @@ describe('EnergyMixPieChart', () => {
         title="Daily energy"
         greenShareValue={42.123}
         data={{
+          date: '2026-01-01',
           avgFuelShare: [
             { fuel: 'solar', perc: 20 },
             { fuel: 'wind', perc: 22 },
             { fuel: 'coal', perc: 58 }
-          ]
+          ],
+          cleanEnergyPercentage: 42.12,
         }}
       />
     )

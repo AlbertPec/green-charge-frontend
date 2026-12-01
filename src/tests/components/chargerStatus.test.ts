@@ -8,22 +8,22 @@ const slot = (sh: number, eh: number) => ({
 });
 const at = (h: number) => new Date(2026, 11, 1, h);
 
-it("wolna, gdy brak slotów", () => {
+it("is available when there are no slots", () => {
   expect(getAvailability([], at(12))).toEqual({ state: "free" });
 });
 
-it("zajęta do końca slotu, który trwa teraz", () => {
+it("is busy until the end of the current slot", () => {
   expect(getAvailability([slot(11, 14)], at(12))).toEqual({ state: "busy", until: at(14) });
 });
 
-it("łączy stykające się sloty w jeden ciąg", () => {
+it("combines adjacent slots into one continuous interval", () => {
   expect(getAvailability([slot(14, 16), slot(11, 14)], at(12))).toEqual({ state: "busy", until: at(16) });
 });
 
-it("nie łączy slotów oddzielonych przerwą", () => {
+it("does not combine slots separated by a gap", () => {
   expect(getAvailability([slot(11, 14), slot(15, 17)], at(12))).toEqual({ state: "busy", until: at(14) });
 });
 
-it("koniec slotu jest wolny (przedział półotwarty)", () => {
+it("is available at the end of a slot (half-open interval)", () => {
   expect(getAvailability([slot(11, 14)], at(14))).toEqual({ state: "free" });
 });

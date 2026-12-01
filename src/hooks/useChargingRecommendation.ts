@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getChargingRecommendation } from "@/api/energyAnalysisApi";
 import { ChargingRecommendation } from "@/types/energy";
+import { getErrorMessage } from "@/utils/errorMessages";
 
 export function useChargingRecommendation() {
   const [result, setResult] = useState<ChargingRecommendation | null>(null);
@@ -16,8 +17,8 @@ export function useChargingRecommendation() {
     try {
       const data = await getChargingRecommendation(hours);
       setResult(data);
-    } catch (e: any) {
-      setError(e.message);
+    } catch (err: unknown) {
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }

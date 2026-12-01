@@ -1,0 +1,132 @@
+export const en = {
+  app: {
+    title: "Energy Analysis App",
+    description: "UK energy mix forecasts and clean-energy charging recommendations.",
+  },
+  common: {
+    retry: "Try again",
+    loading: "Loading...",
+    hours: "h",
+  },
+  dashboard: {
+    title: "Energy Mix Overview",
+    forecastTitle: "Energy mix forecast",
+    forecastDescription: "The UK's current and forecast energy generation mix.",
+    forecastLoading: "Loading energy mix data...",
+    error: "Error: {message}",
+    recommendationTitle: "Charging recommendation",
+    recommendationDescription:
+      "Find the best time to charge an electric car over the next two days, based on the share of clean energy.",
+    days: {
+      today: "Today",
+      tomorrow: "Tomorrow",
+      dayAfterTomorrow: "Day after tomorrow",
+    },
+  },
+  energyMix: {
+    noData: "No energy source data available",
+    greenEnergy: "Green energy: {value}%",
+    chartLabel: "{title}: energy mix, green energy {percentage}%",
+  },
+  charging: {
+    timeLabel: "Charging time",
+    findBestWindow: "Find best window",
+    slowLoading: "The server is waking up. This can take up to a minute...",
+    start: "Start",
+    end: "End",
+    cleanEnergyInWindow: "Clean energy in window",
+    averageComparison: "{difference} pp vs. the 48-hour average",
+    timelineLabel: "Clean energy share over the next 48 hours.",
+    timelineLabelWithWindow:
+      "Clean energy share over the next 48 hours. Best window: {start} to {end}.",
+    lowerShare: "Lower share",
+    higherShare: "Higher share",
+    intervalNote: "Each bar represents a 30-minute interval",
+  },
+  chargerList: {
+    loading: "Loading chargers...",
+    error: "Could not load the charger list.",
+    empty: "No chargers available.",
+    freeNow: "Available now",
+    busyUntil: "Busy until {time}",
+  },
+  calendar: {
+    pickCharger: "Select a charger to see its busy time slots.",
+    error: "Could not load the schedule.",
+    mine: "Your reservation",
+    busy: "Busy",
+  },
+  reservationsSection: {
+    title: "Charger reservations",
+    calendarTitle: "Weekly calendar",
+    calendarDescription: "Busy time slots for the selected charger (view only).",
+    chooseCharger: "1. Select a charger",
+    setTime: "2. Choose a time",
+    myReservations: "3. My reservations",
+  },
+  reservationForm: {
+    charger: "Charger",
+    noCharger: "None selected",
+    date: "Date",
+    start: "Start",
+    duration: "Duration",
+    submit: "Reserve",
+    submitting: "Reserving...",
+    success: "Reserved: {range}",
+    status: {
+      pickCharger: "Select a charger first.",
+      invalidDate: "Enter a valid date.",
+      inPast: "The reservation cannot start in the past.",
+      checking: "Checking availability...",
+      conflict: "This time conflicts with another reservation for this charger.",
+      notCovered:
+        "Availability will be checked when you make the reservation. Navigate to the relevant week in the calendar to view it.",
+      free: "Time slot available",
+    },
+  },
+  myReservations: {
+    loading: "Loading reservations...",
+    error: "Could not load reservations.",
+    filterLabel: "Reservation filter",
+    tabs: {
+      upcoming: "Upcoming",
+      past: "Past",
+      cancelled: "Cancelled",
+    },
+    empty: {
+      upcoming: "You have no upcoming reservations.",
+      past: "No past reservations.",
+      cancelled: "No cancelled reservations.",
+    },
+    inProgress: "In progress",
+    facts: {
+      charger: "Charger",
+      term: "Time",
+      duration: "Duration",
+      created: "Created",
+      cancelled: "Cancelled",
+    },
+    cancel: "Cancel reservation",
+    confirmGroup: "Cancellation confirmation",
+    confirmQuestion: "Are you sure you want to cancel this reservation?",
+    confirmYes: "Yes, cancel",
+    confirmNo: "No",
+    cancelling: "Cancelling...",
+    notCancellable: "A reservation that has already started cannot be cancelled.",
+  },
+  errors: {
+    RESERVATION_OVERLAP:
+      "This time slot is already taken. The calendar has been refreshed; choose another time.",
+    RESERVATION_NOT_CANCELLABLE:
+      "A reservation that has already started cannot be cancelled.",
+    START_IN_PAST: "A reservation cannot start in the past.",
+    INVALID_DURATION: "A reservation must be between 1 and 6 hours long.",
+    START_NOT_ON_SLOT_BOUNDARY: "The start time must be on the hour or half-hour.",
+    API_BASE_URL_MISSING: "VITE_ENERGY_ANALYSIS_API_BASE_URL is not configured.",
+    server: "The server is temporarily unavailable. Please try again shortly.",
+    network: "Could not connect to the server. Check your internet connection.",
+    unknown: "Something went wrong. Please try again.",
+  },
+};
+
+export type Dictionary = typeof en;

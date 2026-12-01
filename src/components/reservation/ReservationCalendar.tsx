@@ -1,19 +1,19 @@
 import { useMemo } from "react";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
-import plLocale from "@fullcalendar/core/locales/pl";
 import type { DatesSetArg } from "@fullcalendar/core";
 import type { ChargerScheduleSlot, UtcLocalDateTime } from "@/types/charger";
 import { toApiDateTime } from "@/utils/dateTime";
 import { slotsToEvents } from "@/utils/chargerEvents";
+import { t } from "@/i18n";
 
 interface Props {
-  /** Zajęte sloty wybranej ładowarki; null, gdy brak danych lub ładowarki. */
+  /** Busy slots for the selected charger; null when no charger or data is available. */
   slots: ChargerScheduleSlot[] | null;
   loading: boolean;
   error: string | null;
   hasCharger: boolean;
-  /** Wołane przy starcie i przy każdej zmianie tygodnia. */
+  /** Called on initialization and whenever the displayed week changes. */
   onRangeChange: (from: UtcLocalDateTime, to: UtcLocalDateTime) => void;
   onRetry?: () => void;
 }
@@ -36,14 +36,14 @@ export function ReservationCalendar({
   return (
     <div className="reservation-calendar" aria-busy={loading}>
       {!hasCharger && (
-        <p className="reservation-calendar__hint">Wybierz ładowarkę, aby zobaczyć jej zajęte terminy.</p>
+        <p className="reservation-calendar__hint">{t("calendar.pickCharger")}</p>
       )}
       {error && (
         <div className="reservation-calendar__error" role="alert">
-          Nie udało się pobrać harmonogramu.
+          {t("calendar.error")}
           {onRetry && (
             <button type="button" className="btn" onClick={onRetry}>
-              Spróbuj ponownie
+              {t("common.retry")}
             </button>
           )}
         </div>
@@ -52,7 +52,6 @@ export function ReservationCalendar({
         <FullCalendar
           plugins={[timeGridPlugin]}
           initialView="timeGridWeek"
-          locale={plLocale}
           firstDay={1}
           headerToolbar={{ left: "prev,next today", center: "title", right: "" }}
           allDaySlot={false}

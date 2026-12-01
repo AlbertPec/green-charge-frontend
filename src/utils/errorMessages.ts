@@ -1,20 +1,20 @@
 import { ApiError } from "@/api/apiError";
+import { t, type TranslationKey } from "@/i18n";
 
-const MESSAGES: Record<string, string> = {
-  RESERVATION_OVERLAP:
-    "Ten termin jest już zajęty. Kalendarz został odświeżony, wybierz inną godzinę.",
-  RESERVATION_NOT_CANCELLABLE:
-    "Rezerwacji, która już się rozpoczęła, nie można anulować.",
-  START_IN_PAST: "Termin rezerwacji nie może zaczynać się w przeszłości.",
-  INVALID_DURATION: "Rezerwacja musi trwać od 1 do 6 godzin.",
-  START_NOT_ON_SLOT_BOUNDARY: "Start musi wypadać o pełnej lub wpół do godziny.",
+const ERROR_KEYS: Record<string, TranslationKey> = {
+  RESERVATION_OVERLAP: "errors.RESERVATION_OVERLAP",
+  RESERVATION_NOT_CANCELLABLE: "errors.RESERVATION_NOT_CANCELLABLE",
+  START_IN_PAST: "errors.START_IN_PAST",
+  INVALID_DURATION: "errors.INVALID_DURATION",
+  START_NOT_ON_SLOT_BOUNDARY: "errors.START_NOT_ON_SLOT_BOUNDARY",
+  API_BASE_URL_MISSING: "errors.API_BASE_URL_MISSING",
 };
 
 export function getErrorMessage(err: unknown): string {
   if (err instanceof ApiError) {
-    if (err.code && MESSAGES[err.code]) return MESSAGES[err.code];
-    if (err.status >= 500) return "Serwer jest chwilowo niedostępny. Spróbuj za chwilę.";
+    if (err.code && ERROR_KEYS[err.code]) return t(ERROR_KEYS[err.code]);
+    if (err.status >= 500) return t("errors.server");
   }
-  if (err instanceof TypeError) return "Brak połączenia z serwerem. Sprawdź internet.";
-  return "Coś poszło nie tak. Spróbuj ponownie.";
+  if (err instanceof TypeError) return t("errors.network");
+  return t("errors.unknown");
 }

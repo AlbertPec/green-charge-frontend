@@ -11,6 +11,13 @@ jest.mock('@/hooks/useChargingRecommendation', () => ({
     requestRecommendation: mockRequest
   })
 }))
+jest.mock('@/hooks/useCleanEnergyForecast', () => ({
+  useCleanEnergyForecast: () => ({
+    data: [],
+    loading: false,
+    error: null,
+  }),
+}))
 
 describe('ChargingWindowLength', () => {
 
@@ -21,19 +28,19 @@ describe('ChargingWindowLength', () => {
   test('Shows form with deafult value', () => {
     render(<ChargingWindowLength />)
 
-    expect(screen.getByText('Charging time selection')).toBeInTheDocument()
-    expect(screen.getByDisplayValue('1')).toBeInTheDocument()
-    expect(screen.getByText('Calculate')).toBeInTheDocument()
+    expect(screen.getByText('Charging time')).toBeInTheDocument()
+    expect(screen.getByDisplayValue('3')).toBeInTheDocument()
+    expect(screen.getByText('Find best window')).toBeInTheDocument()
   })
 
 
   test('Calls requestRecommendation after submit', () => {
     render(<ChargingWindowLength />)
 
-    const input = screen.getByRole('spinbutton')
+    const input = screen.getByRole('slider')
     fireEvent.change(input, { target: { value: '3' } })
 
-    fireEvent.click(screen.getByText('Calculate'))
+    fireEvent.click(screen.getByText('Find best window'))
 
     expect(mockRequest).toHaveBeenCalledWith(3)
   })

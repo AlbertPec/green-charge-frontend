@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getChargerSchedule } from "@/api/chargerApi";
 import type { ChargerScheduleSlot, UtcLocalDateTime } from "@/types/charger";
+import { getErrorMessage } from "@/utils/errorMessages";
 
 export function useChargerSchedule(
   chargerId: number | null,
@@ -30,7 +31,7 @@ export function useChargerSchedule(
       .then(setData)
       .catch((err: unknown) => {
         if (!controller.signal.aborted) {
-          setError(err instanceof Error ? err.message : "Unknown error");
+          setError(getErrorMessage(err));
         }
       })
       .finally(() => {

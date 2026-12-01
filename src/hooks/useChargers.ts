@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getChargers } from "@/api/chargerApi";
 import type { Charger } from "@/types/charger";
+import { getErrorMessage } from "@/utils/errorMessages";
 
 export function useChargers() {
   const [data, setData] = useState<Charger[] | null>(null);
@@ -14,7 +15,7 @@ export function useChargers() {
       .then(setData)
       .catch((err: unknown) => {
         if (!controller.signal.aborted) {
-          setError(err instanceof Error ? err.message : "Unknown error");
+          setError(getErrorMessage(err));
         }
       })
       .finally(() => {

@@ -9,18 +9,15 @@ import {
   isInProgress,
   type ReservationTab,
 } from "@/utils/reservationGroups";
+import { t } from "@/i18n";
 
-const TABS: { id: ReservationTab; label: string; empty: string }[] = [
-  { id: "upcoming", label: "Nadchodzące", empty: "Nie masz nadchodzących rezerwacji." },
-  { id: "past", label: "Minione", empty: "Brak minionych rezerwacji." },
-  { id: "cancelled", label: "Anulowane", empty: "Brak anulowanych rezerwacji." },
-];
+const TABS: ReservationTab[] = ["upcoming", "past", "cancelled"];
 
 interface Props {
   reservations: Reservation[] | null;
   loading: boolean;
   error: string | null;
-  /** Ma rzucić błąd przy niepowodzeniu: komponent sam pokaże komunikat. */
+  /** Must reject on failure so the component can display the error. */
   onCancel: (reservationId: number) => Promise<unknown>;
   onRetry?: () => void;
   now?: Date;
@@ -45,15 +42,15 @@ export function MyReservations({
   const [cancellingId, setCancellingId] = useState<number | null>(null);
   const [cancelError, setCancelError] = useState<string | null>(null);
 
-  if (loading && !reservations) return <p role="status">Ładowanie rezerwacji…</p>;
+  if (loading && !reservations) return <p role="status">{t("myReservations.loading")}</p>;
 
   if (error && !reservations) {
     return (
       <div className="my-reservations__message" role="alert">
-        Nie udało się pobrać rezerwacji.
+        {t("myReservations.error")}
         {onRetry && (
           <button type="button" className="btn" onClick={onRetry}>
-            Spróbuj ponownie
+            {t("common.retry")}
           </button>
         )}
       </div>
@@ -61,7 +58,6 @@ export function MyReservations({
   }
 
   const groups = groupReservations(reservations ?? [], now);
-  const current = TABS.find((t) => t.id === tab)!;
   const items = groups[tab];
 
   const resetTransient = () => {
@@ -97,22 +93,22 @@ export function MyReservations({
 
   return (
     <div className="my-reservations" aria-busy={loading}>
-      <div className="my-reservations__tabs" role="group" aria-label="Filtr rezerwacji">
-        {TABS.map((t) => (
+      <div className="my-reservations__tabs" role="group" aria-label={t("myReservations.filterLabel")}>
+        {TABS.map((tabId) => (
           <button
-            key={t.id}
+            key={tabId}
             type="button"
-            className={`pill${t.id === tab ? " pill--on" : ""}`}
-            aria-pressed={t.id === tab}
-            onClick={() => changeTab(t.id)}
+            className={`pill${tabId === tab ? " pill--on" : ""}`}
+            aria-pressed={tabId === tab}
+            onClick={() => changeTab(tabId)}
           >
-            {t.label} ({groups[t.id].length})
+            {t(`myReservations.tabs.${tabId}`)} ({groups[tabId].length})
           </button>
         ))}
       </div>
 
       {items.length === 0 ? (
-        <p className="my-reservations__message">{current.empty}</p>
+        <p className="my-reservations__message">{t(`myReservations.empty.${tab}`)}</p>
       ) : (
         <ul className="my-reservations__list">
           {items.map((r) => {
@@ -134,20 +130,20 @@ export function MyReservations({
                     <strong>{r.chargerName}</strong> · {formatRange(r)}
                   </span>
                   <span className="reservation-item__meta">
-                    {inProgress && <span className="reservation-item__badge">Trwa</span>}
-                    {durationHours(r)} h <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+                    {inProgress && <span className="reservation-item__badge">{t("myReservations.inProgress")}</span>}
+                    {durationHours(r)} {t("common.hours")} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
                   </span>
                 </button>
 
                 {open && (
                   <div id={`reservation-${r.id}`} className="reservation-item__details">
                     <dl className="reservation-item__facts">
-                      <div><dt>Ładowarka</dt><dd>{r.chargerName}</dd></div>
-                      <div><dt>Termin</dt><dd>{formatRange(r)}</dd></div>
-                      <div><dt>Czas trwania</dt><dd>{durationHours(r)} h</dd></div>
-                      <div><dt>Utworzono</dt><dd>{formatDateTime(r.createdAt)}</dd></div>
+                      <div><dt>{t("myReservations.facts.charger")}</dt><dd>{r.chargerName}</dd></div>
+                      <div><dt>{t("myReservations.facts.term")}</dt><dd>{formatRange(r)}</dd></div>
+                      <div><dt>{t("myReservations.facts.duration")}</dt><dd>{durationHours(r)} {t("common.hours")}</dd></div>
+                      <div><dt>{t("myReservations.facts.created")}</dt><dd>{formatDateTime(r.createdAt)}</dd></div>
                       {r.cancelledAt && (
-                        <div><dt>Anulowano</dt><dd>{formatDateTime(r.cancelledAt)}</dd></div>
+                        <div><dt>{t("myReservations.facts.cancelled")}</dt><dd>{formatDateTime(r.cancelledAt)}</dd></div>
                       )}
                     </dl>
 
@@ -162,30 +158,30 @@ export function MyReservations({
                         disabled={cancelling}
                         onClick={() => setConfirmId(r.id)}
                       >
-                        Anuluj rezerwację
+                        {t("myReservations.cancel")}
                       </button>
                     )}
 
                     {cancellable && confirmId === r.id && (
-                      <div className="reservation-item__confirm" role="group" aria-label="Potwierdzenie anulowania">
-                        <span>Na pewno anulować tę rezerwację?</span>
+                      <div className="reservation-item__confirm" role="group" aria-label={t("myReservations.confirmGroup")}>
+                        <span>{t("myReservations.confirmQuestion")}</span>
                         <button
                           type="button"
                           className="btn btn--danger"
                           disabled={cancelling}
                           onClick={() => confirmCancel(r.id)}
                         >
-                          {cancelling ? "Anuluję…" : "Tak, anuluj"}
+                          {cancelling ? t("myReservations.cancelling") : t("myReservations.confirmYes")}
                         </button>
                         <button type="button" className="pill" disabled={cancelling} onClick={() => setConfirmId(null)}>
-                          Nie
+                          {t("myReservations.confirmNo")}
                         </button>
                       </div>
                     )}
 
                     {inProgress && (
                       <p className="my-reservations__note">
-                        Rezerwacji, która już się rozpoczęła, nie można anulować.
+                        {t("myReservations.notCancellable")}
                       </p>
                     )}
                   </div>
