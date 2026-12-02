@@ -21,12 +21,12 @@ GreenCharge is a web application for electric vehicle users. It displays the UK'
 
 ## Architecture and implementation decisions
 
-- React 19 + TypeScript SPA built with Vite.
-- API calls are routed through a shared HTTP client.
-- React hooks keep loading, error, and data state for each API feature.
-- Chart.js renders the daily energy-mix pie charts.
-- FullCalendar provides the reservation week view.
-- The browser stores a random `X-User-Id` in local storage to identify its reservations.
+- **React 19 + TypeScript SPA built with Vite:** A component-based single-page application provides fast, interactive views while TypeScript adds compile-time safety and Vite supplies the development and build toolchain.
+- **Chart.js with `react-chartjs-2`:** These libraries render accessible pie charts for the average daily fuel mix and make the clean-energy percentage easy to compare.
+- **FullCalendar week view:** FullCalendar provides navigation and a half-hour slot grid for viewing reservations and charger availability across a selected week.
+- **Browser-generated `X-User-Id`:** A random identity is stored in local storage and sent with reservation requests, allowing reservations to remain associated with the browser without a login system.
+- **Shared HTTP client:** API calls use one implementation for the base URL, JSON handling, error conversion, and the 3-minute timeout, keeping network behavior consistent across features.
+- **React hooks for API state:** Feature hooks separate data fetching from UI components and expose loading, error, and data states so each view can render a clear status.
 
 ## Screenshots
 
